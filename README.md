@@ -17,7 +17,7 @@
   <a href="https://github.com/mandarwagh9/MachineAuth/issues">
     <img src="https://img.shields.io/github/issues/mandarwagh9/MachineAuth?style=flat-square" alt="Issues">
   </a>
-  <a href="https://github.com/mandarwagh9/MachineAuth/blob/main/LICENSE">
+  <a href="https://github.com/mandarwagh9/MachineAuth/blob/master/LICENSE">
     <img src="https://img.shields.io/github/license/mandarwagh9/MachineAuth?style=flat-square" alt="License">
   </a>
   <img src="https://img.shields.io/badge/Go-1.21+-00ADD8?style=flat-square&logo=go&logoColor=white" alt="Go 1.21+">
