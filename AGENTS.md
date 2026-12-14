@@ -209,7 +209,7 @@ ALLOWED_ORIGINS=http://localhost:3000
 
 # Admin
 ADMIN_EMAIL=admin@example.com
-ADMIN_PASSWORD=changeme
+ADMIN_PASSWORD=your-secure-password
 
 # Webhooks
 WEBHOOK_WORKER_COUNT=3
@@ -221,7 +221,7 @@ WEBHOOK_TIMEOUT_SECS=10
 
 - Frontend proxies `/api`, `/oauth`, `/.well-known`, `/health`, `/metrics` to `localhost:8081`
 - Use `@/` for absolute imports (maps to `./src/`)
-- Admin credentials: `admin@example.com` / `changeme` (change before deployment)
+- Admin login: `admin@example.com` and the `ADMIN_PASSWORD` you set (there is no default password; set your own before first run)
 - Primary Go entry: `go run ./cmd/server` (port 8080)
 
 ## Key Conventions

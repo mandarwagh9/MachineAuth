@@ -37,7 +37,7 @@ services:
       ALLOWED_ORIGINS: "https://authadmin.writesomething.fun,https://auth.writesomething.fun"
       REQUIRE_HTTPS: "true"
       ADMIN_EMAIL: admin@example.com
-      ADMIN_PASSWORD: changeme
+      ADMIN_PASSWORD: "${ADMIN_PASSWORD:?set ADMIN_PASSWORD}"
       WEBHOOK_WORKER_COUNT: 3
       WEBHOOK_MAX_RETRIES: 10
       WEBHOOK_TIMEOUT_SECS: 10

@@ -33,7 +33,7 @@ services:
       ALLOWED_ORIGINS: "*"
       REQUIRE_HTTPS: "false"
       ADMIN_EMAIL: admin@example.com
-      ADMIN_PASSWORD: changeme
+      ADMIN_PASSWORD: "${ADMIN_PASSWORD:?set ADMIN_PASSWORD}"
       WEBHOOK_WORKER_COUNT: 3
     depends_on:
       postgres:

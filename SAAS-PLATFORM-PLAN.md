@@ -249,7 +249,7 @@ Each layer is prerequisite for the next. Don't skip ahead.
 
 ### Admin Login Flow (New)
 ```
-POST /api/auth/login  {"email":"admin@example.com","password":"changeme"}
+POST /api/auth/login  {"email":"admin@example.com","password":"<your ADMIN_PASSWORD>"}
  200 {"success":true,"access_token":"eyJhbG...","expires_in":28800,"role":"owner"}
 
 GET /api/agents  Authorization: Bearer eyJhbG...

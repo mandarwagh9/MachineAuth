@@ -18,6 +18,9 @@ PG_DB="agentauth"
 PG_USER="machineauth"
 PG_PASS="machineauth_secret_2025"
 
+# Admin password is never hard-coded; export your own before running.
+: "${ADMIN_PASSWORD:?set ADMIN_PASSWORD (your own admin password) before running this script}"
+
 # ─── 1. System Dependencies ─────────────────────────────────────────
 
 echo ""
@@ -148,7 +151,7 @@ JWT_ISSUER=https://auth.writesomething.fun
 ALLOWED_ORIGINS=https://authadmin.writesomething.fun,https://auth.writesomething.fun
 REQUIRE_HTTPS=true
 ADMIN_EMAIL=admin@example.com
-ADMIN_PASSWORD=changeme
+ADMIN_PASSWORD=${ADMIN_PASSWORD}
 WEBHOOK_WORKER_COUNT=3
 WEBHOOK_MAX_RETRIES=10
 WEBHOOK_TIMEOUT_SECS=10
@@ -372,7 +375,7 @@ echo "  Deployment Complete!"
 echo ""
 echo "  Backend API:  https://auth.writesomething.fun"
 echo "  Admin UI:     https://authadmin.writesomething.fun"
-echo "  Admin Login:  admin@example.com / changeme"
+echo "  Admin Login:  admin@example.com (password: the ADMIN_PASSWORD you set)"
 echo ""
-echo "  ⚠ Change ADMIN_EMAIL and ADMIN_PASSWORD in ${DEPLOY_DIR}/.env before production use"
+echo "  ⚠ Change ADMIN_EMAIL in ${DEPLOY_DIR}/.env before production use"
 echo "============================================="
