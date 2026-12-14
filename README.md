@@ -17,7 +17,7 @@
   <a href="https://github.com/mandarwagh9/MachineAuth/issues">
     <img src="https://img.shields.io/github/issues/mandarwagh9/MachineAuth?style=flat-square" alt="Issues">
   </a>
-  <a href="https://github.com/mandarwagh9/MachineAuth/blob/main/LICENSE">
+  <a href="https://github.com/mandarwagh9/MachineAuth/blob/master/LICENSE">
     <img src="https://img.shields.io/github/license/mandarwagh9/MachineAuth?style=flat-square" alt="License">
   </a>
   <img src="https://img.shields.io/badge/Go-1.21+-00ADD8?style=flat-square&logo=go&logoColor=white" alt="Go 1.21+">
@@ -86,7 +86,7 @@ curl -s -H "Authorization: Bearer YOUR_ACCESS_TOKEN" \
   http://localhost:8080/api/agents/me | jq .
 ```
 
-**Live demo:** [https://auth.writesomething.fun](https://auth.writesomething.fun)
+**Live demo:** [https://machineauth.vercel.app](https://machineauth.vercel.app)
 
 ---
 
@@ -157,7 +157,7 @@ npm run dev
 
 Open `http://localhost:3000` — proxies API calls to the Go backend on port 8081.
 
-**Default credentials:** `admin@example.com` / `changeme`
+**Admin login:** `admin@example.com` (default `ADMIN_EMAIL`) and the password you set in `ADMIN_PASSWORD`. Set your own `ADMIN_PASSWORD` before the first run.
 
 > ⚠️ Change `ADMIN_EMAIL` and `ADMIN_PASSWORD` env vars before deploying to production.
 
@@ -505,7 +505,7 @@ All configuration via environment variables (or `.env` file):
 | `ALLOWED_ORIGINS` | `http://localhost:3000` | CORS allowed origins (comma-separated) |
 | `REQUIRE_HTTPS` | `false` | Enforce HTTPS redirects |
 | `ADMIN_EMAIL` | `admin@example.com` | Admin dashboard email |
-| `ADMIN_PASSWORD` | `changeme` | Admin dashboard password |
+| `ADMIN_PASSWORD` | *(none; set your own)* | Admin dashboard password |
 | `WEBHOOK_WORKER_COUNT` | `3` | Concurrent webhook delivery workers |
 | `WEBHOOK_MAX_RETRIES` | `10` | Max delivery retry attempts |
 | `WEBHOOK_TIMEOUT_SECS` | `10` | Webhook HTTP request timeout |
@@ -667,7 +667,7 @@ machineauth/
 - **Rotate credentials** — Use the rotation API regularly; old secrets are invalidated immediately
 - **Short token expiry** — Default 1 hour; reduce to 15-30 min for sensitive workloads
 - **Restrict CORS** — Set `ALLOWED_ORIGINS` to your specific domains
-- **Change admin password** — Default is `changeme`; set `ADMIN_PASSWORD` before deploying
+- **Set your own admin password** — Set `ADMIN_PASSWORD` to a strong value of your own before the first run
 - **Monitor metrics** — Watch `/metrics` for token issuance anomalies
 - **Use Postgres in prod** — JSON file storage is for development only
 
@@ -715,7 +715,7 @@ MIT License — see [LICENSE](LICENSE) for details.
 
 ## Links
 
-- **Live Demo:** [https://auth.writesomething.fun](https://auth.writesomething.fun)
+- **Live Demo:** [https://machineauth.vercel.app](https://machineauth.vercel.app)
 - **Issues:** [GitHub Issues](https://github.com/mandarwagh9/MachineAuth/issues)
 - **SDK Docs:** [sdk/README.md](sdk/README.md)
 
