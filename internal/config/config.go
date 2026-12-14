@@ -1,6 +1,7 @@
 package config
 
 import (
+	"fmt"
 	"os"
 	"strconv"
 	"time"
@@ -43,7 +44,7 @@ func Load() (*Config, error) {
 		AllowedOrigins:      getEnv("ALLOWED_ORIGINS", "http://localhost:3000"),
 		RequireHTTPS:        getEnvBool("REQUIRE_HTTPS", false),
 		AdminEmail:          getEnv("ADMIN_EMAIL", "admin@example.com"),
-		AdminPassword:       getEnv("ADMIN_PASSWORD", "changeme"),
+		AdminPassword:       getEnv("ADMIN_PASSWORD", ""),
 		WebhookWorkerCount:  getEnvInt("WEBHOOK_WORKER_COUNT", 3),
 		WebhookMaxRetries:   getEnvInt("WEBHOOK_MAX_RETRIES", 10),
 		WebhookTimeoutSecs:  getEnvInt("WEBHOOK_TIMEOUT_SECS", 10),
@@ -51,6 +52,10 @@ func Load() (*Config, error) {
 
 	if cfg.Env == "development" {
 		cfg.JWTExpirySeconds = 86400
+	}
+
+	if cfg.AdminPassword == "" {
+		return nil, fmt.Errorf("ADMIN_PASSWORD must be set")
 	}
 
 	return cfg, nil
