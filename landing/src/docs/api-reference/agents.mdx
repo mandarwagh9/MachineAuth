@@ -16,7 +16,7 @@ Create a new agent.
 ```bash
 curl -X POST http://localhost:8080/api/agents \
   -H "Content-Type: application/json" \
-  -u admin@example.com:changeme \
+  -u "admin@example.com:$ADMIN_PASSWORD" \
   -d '{
     "name": "my-agent",
     "scopes": ["read", "write"],
@@ -115,7 +115,7 @@ Rotate agent credentials.
 ```bash
 curl -X POST http://localhost:8080/api/agents/AGENT_ID \
   -H "Content-Type: application/json" \
-  -u admin@example.com:changeme \
+  -u "admin@example.com:$ADMIN_PASSWORD" \
   -d '{"action": "rotate"}'
 ```
 

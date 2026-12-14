@@ -16,7 +16,7 @@ Create an API key.
 ```bash
 curl -X POST http://localhost:8080/api/organizations/org_abc123/api-keys \
   -H "Content-Type: application/json" \
-  -u admin@example.com:changeme \
+  -u "admin@example.com:$ADMIN_PASSWORD" \
   -d '{
     "name": "Production Key",
     "team_id": "team_xyz789",

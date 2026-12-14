@@ -40,7 +40,7 @@ Storage backends:
 | `ALLOWED_ORIGINS` | `http://localhost:3000` | CORS origins (comma-separated) |
 | `REQUIRE_HTTPS` | `false` | Enforce HTTPS |
 | `ADMIN_EMAIL` | `admin@example.com` | Admin email |
-| `ADMIN_PASSWORD` | `changeme` | Admin password |
+| `ADMIN_PASSWORD` | *(none; set your own)* | Admin password |
 
 ## Webhooks
 
@@ -76,5 +76,5 @@ WEBHOOK_WORKER_COUNT=5
 
 ```env
 DATABASE_URL=json:machineauth.json
-ADMIN_PASSWORD=changeme
+ADMIN_PASSWORD=your-secure-password
 ```

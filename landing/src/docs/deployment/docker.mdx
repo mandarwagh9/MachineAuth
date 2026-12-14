@@ -37,7 +37,7 @@ services:
     environment:
       - DATABASE_URL=postgresql://postgres:secret@postgres:5432/machineauth
       - ADMIN_EMAIL=admin@example.com
-      - ADMIN_PASSWORD=changeme
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD:?set ADMIN_PASSWORD}
       - JWT_ACCESS_TOKEN_EXPIRY=3600
     depends_on:
       - postgres

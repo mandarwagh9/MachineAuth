@@ -16,7 +16,7 @@ Create an organization.
 ```bash
 curl -X POST http://localhost:8080/api/organizations \
   -H "Content-Type: application/json" \
-  -u admin@example.com:changeme \
+  -u "admin@example.com:$ADMIN_PASSWORD" \
   -d '{
     "name": "Acme Corp",
     "slug": "acme",
@@ -123,7 +123,7 @@ Create a team.
 ```bash
 curl -X POST http://localhost:8080/api/organizations/org_abc123/teams \
   -H "Content-Type: application/json" \
-  -u admin@example.com:changeme \
+  -u "admin@example.com:$ADMIN_PASSWORD" \
   -d '{
     "name": "Engineering",
     "description": "Backend services"

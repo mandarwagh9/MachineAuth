@@ -1175,7 +1175,7 @@ if expected == actual → delivery is authentic
 | `ALLOWED_ORIGINS` | `http://localhost:3000` | CORS allowed origins (comma-separated) |
 | `REQUIRE_HTTPS` | `false` | Require HTTPS connections |
 | `ADMIN_EMAIL` | `admin@example.com` | Admin login email |
-| `ADMIN_PASSWORD` | `changeme` | Admin login password |
+| `ADMIN_PASSWORD` | *(none; set your own)* | Admin login password |
 | `WEBHOOK_WORKER_COUNT` | `3` | Number of concurrent webhook delivery workers |
 | `WEBHOOK_MAX_RETRIES` | `10` | Max webhook delivery retry attempts |
 | `WEBHOOK_TIMEOUT_SECS` | `10` | Webhook HTTP request timeout |
