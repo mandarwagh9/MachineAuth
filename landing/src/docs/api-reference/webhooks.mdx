@@ -16,7 +16,7 @@ Create a webhook.
 ```bash
 curl -X POST http://localhost:8080/api/webhooks \
   -H "Content-Type: application/json" \
-  -u admin@example.com:changeme \
+  -u "admin@example.com:$ADMIN_PASSWORD" \
   -d '{
     "name": "Prod Notifications",
     "url": "https://yourapp.com/webhooks",
@@ -131,7 +131,7 @@ Test a webhook.
 ```bash
 curl -X POST http://localhost:8080/api/webhooks/webhook_123/test \
   -H "Content-Type: application/json" \
-  -u admin@example.com:changeme \
+  -u "admin@example.com:$ADMIN_PASSWORD" \
   -d '{"event": "webhook.test"}'
 ```
 

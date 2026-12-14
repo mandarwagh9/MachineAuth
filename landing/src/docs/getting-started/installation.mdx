@@ -36,7 +36,7 @@ services:
     environment:
       - DATABASE_URL=json:machineauth.json
       - ADMIN_EMAIL=admin@example.com
-      - ADMIN_PASSWORD=changeme
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD:?set ADMIN_PASSWORD}
     volumes:
       - ./data:/data
 
@@ -100,7 +100,7 @@ DATABASE_URL=json:machineauth.json
 JWT_ACCESS_TOKEN_EXPIRY=3600
 ALLOWED_ORIGINS=http://localhost:3000
 ADMIN_EMAIL=admin@example.com
-ADMIN_PASSWORD=changeme
+ADMIN_PASSWORD=your-secure-password
 ```
 
 See [Environment Variables](/docs/deployment/environment) for all options.

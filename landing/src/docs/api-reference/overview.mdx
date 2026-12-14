@@ -28,7 +28,7 @@ Most endpoints require authentication:
 Admin endpoints use Basic Auth:
 
 ```bash
-curl -u admin@example.com:changeme \
+curl -u "admin@example.com:$ADMIN_PASSWORD" \
   http://localhost:8080/api/agents
 ```
 
