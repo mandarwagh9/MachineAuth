@@ -16,7 +16,7 @@ GO_VERSION="1.23.6"
 NODE_VERSION="20"
 PG_DB="agentauth"
 PG_USER="machineauth"
-PG_PASS="machineauth_secret_2025"
+PG_PASS="${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD (your own Postgres password) before running this script}"
 
 # Admin password is never hard-coded; export your own before running.
 : "${ADMIN_PASSWORD:?set ADMIN_PASSWORD (your own admin password) before running this script}"
